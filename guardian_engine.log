@@ -1,0 +1,14 @@
+[TRACE] Analyzing raw payload of length 517
+[TRACE] First 5 bytes: 1603010200
+[TRACE] Found 0x16 0x03 at index 0
+[TRACE] Found Handshake Type 0x01 at index 5
+[TRACE] Success parsing features: 0x303, 31 ciphers
+[TRACE] Analyzing raw payload of length 80
+[TRACE] First 5 bytes: 1403030001
+[TRACE] Handshake not found in this packet
+[TRACE] Analyzing raw payload of length 94
+[TRACE] First 5 bytes: 1703030059
+[TRACE] Handshake not found in this packet
+[TRACE] Analyzing raw payload of length 24
+[TRACE] First 5 bytes: 1703030013
+[TRACE] Handshake not found in this packet
