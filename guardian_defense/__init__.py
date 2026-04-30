@@ -10,11 +10,11 @@ def check_threat_intel(ip_address):
     """
     return _defense_engine.check_threat_intel(ip_address)
 
-def execute_tarpit(wfile, reason):
+def execute_tarpit(wfile, ip_address, reason):
     """
-    Traps the attacker in a continuous slow-read loop.
+    Traps the attacker in an exponential backoff delay, wastes their time.
     """
-    _defense_engine.execute_tarpit(wfile, reason)
+    _defense_engine.execute_tarpit(wfile, ip_address, reason)
 
 def get_intel_report():
     return _defense_engine.get_intel_report()

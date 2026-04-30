@@ -2,13 +2,14 @@ import time
 
 class DefenseEngine:
     def __init__(self):
-        print("[*] Loading Stage 4: Active Defense (Tarpit & Threat Intel)...")
+        print("[*] Loading Stage 4: Active Defense (Adaptive Tarpit Mode)...")
         # Static Intel DB - These require code changes to unblock (Infrastructure Level)
         self.known_malicious_ips = set([
             "198.51.100.23", # Dummy AbuseIPDB malicious IP
             "203.0.113.88",  # Dummy Tor Exit Node
         ])
         self.dynamic_blacklist = set()
+        self.tarpit_history = {} # Track repeat offenders for exponential backoff
 
     def check_threat_intel(self, ip_address):
         """Immediately rejects known bad IPs before proxy routing begins."""
@@ -26,20 +27,30 @@ class DefenseEngine:
     
     def clear_dynamic(self):
         self.dynamic_blacklist.clear()
+        self.tarpit_history.clear()
 
-    def execute_tarpit(self, wfile, reason):
+    def execute_tarpit(self, wfile, ip_address, reason):
         """
-        Visual Tarpit: Sends an intimidating security shield and then 
-        slows the connection to crawl.
+        Adaptive Tarpit: Wastes attacker time using (2^n) seconds.
+        n = number of previous malicious attempts.
         """
-        print(f"[!] Executing Tarpit Defensive Maneuver - Sending Shield...")
+        # Calculate Backoff Level
+        level = self.tarpit_history.get(ip_address, 0) + 1
+        self.tarpit_history[ip_address] = level
+        
+        backoff_seconds = min(pow(2, level), 60) # Cap at 60s
+        
+        print(f"[!] Adaptive Tarpit (Level {level}) - Throttling {ip_address} for {backoff_seconds}s...")
+        
         try:
-            # Send stylized security warning
+            # Send stylized security warning with "Penalty" info
             shield_html = f"""
             <html><body style='background:#000;color:#ff4444;font-family:monospace;text-align:center;padding-top:100px;'>
-            <h1>🛡️ GUARDIAN IPS ACTIVE LOCKDOWN</h1>
+            <h1>GUARDIAN IPS ACTIVE LOCKDOWN</h1>
             <p>Your requests have been categorized as malicious.</p>
             <p>Reason: {reason}</p>
+            <p><b>Adaptive Throttling Level: {level}</b></p>
+            <p>Next Penalty: {min(pow(2, level+1), 60)}s</p>
             <p><b>IDENTITY TRACKED. PERSISTENT BLOCK ACTIVE.</b></p>
             </body></html>
             """
@@ -50,7 +61,7 @@ class DefenseEngine:
             wfile.write(shield_html.encode())
             wfile.flush()
             
-            # Now "Bleed" the connection by waiting
-            time.sleep(5)
+            # THE BACKOFF: Hold the thread captive
+            time.sleep(backoff_seconds)
         except Exception:
             pass

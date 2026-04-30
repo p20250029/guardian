@@ -28,14 +28,14 @@ def run_test(name, expected_action, command_func):
     
     if expected_action == "DROP":
         if not success:
-            print(f"    ✅ PASS: {name} was successfully blocked by the ML Engine! ({duration:.2f}s)\n")
+            print(f"    PASS: {name} was successfully blocked by the ML Engine! ({duration:.2f}s)\n")
         else:
-            print(f"    ❌ FAIL: {name} bypassed the ML Engine!\n")
+            print(f"    FAIL: {name} bypassed the ML Engine!\n")
     elif expected_action == "ACCEPT":
         if success:
-            print(f"    ✅ PASS: {name} was verified and safely allowed! ({duration:.2f}s)\n")
+            print(f"    PASS: {name} was verified and safely allowed! ({duration:.2f}s)\n")
         else:
-            print(f"    ❌ FAIL: {name} was incorrectly dropped by the ML Engine!\n")
+            print(f"    FAIL: {name} was incorrectly dropped by the ML Engine!\n")
 
 # ==== TEST DEFINITIONS ====
 

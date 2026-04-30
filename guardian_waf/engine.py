@@ -6,14 +6,11 @@ class WafEngine:
         print("[*] Loading Stage 3: Deep Payload Inspection (WAF)...")
         # Compile standard WAF regexes for extreme performance
         self.rules = {
-            "SQL Injection": re.compile(r"(?i)(union\s+select|or\s+1=1|drop\s+table|--$|xp_cmdshell|WAITFOR\s+DELAY)", re.IGNORECASE),
-            "Command Injection": re.compile(r"(?i)(;\s*rm\s+-rf|\|\s*bash|\$\(|\bcat\s+/etc/passwd|/bin/sh|/bin/bash)", re.IGNORECASE),
-            "XSS / HTML Injection": re.compile(r"(?i)(<script>|javascript:|onerror=|onload=|document\.cookie)", re.IGNORECASE),
-            "Path Traversal": re.compile(r"(?i)(\.\./|\.\.\\|%2e%2e%2f|/etc/passwd|/windows/win\.ini)", re.IGNORECASE),
-            "Log4Shell (JNDI)": re.compile(r"(?i)(\$\{jndi:(ldap|rmi|dns|nis|iiop|corba|nds|http):)", re.IGNORECASE),
-            "Shellshock": re.compile(r"\(\)\s*\{\s*:;\s*\}\s*;", re.IGNORECASE),
+            "SQL Injection": re.compile(r"(?i)('\s*(OR|AND)\s+.*[=<>])|(--)|(\/\*)|(UNION\s+SELECT)|(DROP\s+TABLE)|(SLEEP\(\d+\))", re.IGNORECASE),
+            "Command Injection": re.compile(r"(?i)(;\s*(ls|id|cat|rm|sh|bash|python|nc|php|whoami|ifconfig|ip))|([|&]{1,2}\s*(ls|id|cat|rm|sh|bash|python|nc|php|whoami|ifconfig|ip))|(\$\(.*\))|(`.*`)", re.IGNORECASE),
+            "XSS / HTML Injection": re.compile(r"(?i)(<script.*?>)|(javascript:)|(onerror\s*=)|(onload\s*=)|(document\.cookie)|(<iframe.*?>)|(<svg.*?>)", re.IGNORECASE),
+            "Path Traversal": re.compile(r"(?i)(\.\.[/\\])|(%2e%2e[/%\\])|(/etc/passwd)|(/etc/shadow)|(/etc/group)|(c:\\windows\\)", re.IGNORECASE),
             "NoSQL Injection": re.compile(r"(?i)(\$gt|\$ne|\$where|\$regex|\$eq)", re.IGNORECASE),
-            "Vulnerability Scanners": re.compile(r"(?i)(sqlmap|nikto|nmap|burpsuite|acunetix|dirbuster)", re.IGNORECASE),
             "Automated Tools": re.compile(r"(?i)(python-requests|urllib|postmanruntime|curl|wget|node-fetch|axios|go-http-client|playwright|puppeteer|zgrab|masscan|httpx)", re.IGNORECASE)
         }
 

@@ -5,7 +5,7 @@ services:
     network_mode: "host"
     environment:
       - PYTHONUNBUFFERED=1
-    volumes:
-      - ./guardian_events.db:/app/guardian_events.db  # Persistence for Blocks/Logs
+    # volumes:
+    #   - ./guardian_events.db:/app/guardian_events.db  # Persistence for Blocks/Logs
     cap_add:
       - NET_ADMIN
